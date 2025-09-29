@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tune4me - Free Music Listening</title>
+  <title>Tune4me Music Player</title>
   <style>
     body, html {
       margin: 0; padding: 0; height: 100%; font-family: Arial, sans-serif;
@@ -11,172 +11,6 @@
       color: #eee;
       overflow: hidden;
     }
-    section {
-      display: none;
-      height: 100vh;
-      overflow-y: auto;
-      padding: 20px;
-      box-sizing: border-box;
-    }
-    section.active {
-      display: block;
-    }
-    .background-singers {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      display: flex; flex-wrap: wrap;
-      justify-content: center;
-      align-content: center;
-      opacity: 0.15;
-      pointer-events: none;
-      z-index: 0;
-      gap: 10px;
-      padding: 10px;
-    }
-    .background-singers img {
-      width: 60px;
-      height: 60px;
-      border-radius: 8px;
-      object-fit: cover;
-      filter: brightness(0.7);
-      user-select: none;
-    }
-    /* Home Page */
-    #home {
-      position: relative;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      z-index: 1;
-      height: 100vh;
-    }
-    #home h1 {
-      font-size: 3rem;
-      margin-bottom: 40px;
-      letter-spacing: 4px;
-      z-index: 1;
-    }
-    #listenButton {
-      background: #1db954;
-      border: none;
-      padding: 20px 50px;
-      font-size: 1.5rem;
-      color: #fff;
-      border-radius: 30px;
-      box-shadow: 0 8px 15px rgba(29, 185, 84, 0.4);
-      transition: background 0.3s ease;
-      z-index: 1;
-    }
-    #listenButton:hover {
-      background: #17a74a;
-    }
-    .info-buttons {
-      position: fixed;
-      bottom: 15px;
-      right: 15px;
-      display: flex;
-      gap: 15px;
-      font-size: 0.9rem;
-      z-index: 2;
-    }
-    .info-buttons button {
-      background: transparent;
-      border: 1px solid #eee;
-      color: #eee;
-      padding: 6px 12px;
-      border-radius: 15px;
-      cursor: pointer;
-      transition: background 0.3s ease;
-    }
-    .info-buttons button:hover {
-      background: #333;
-    }
-    /* Selection Page */
-    #selection {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #eee;
-    }
-    #skipButton {
-      align-self: flex-start;
-      background: transparent;
-      color: #ddd;
-      border: none;
-      font-size: 1rem;
-      padding: 12px 20px;
-      cursor: pointer;
-      margin-bottom: 10px;
-      transition: color 0.3s ease;
-    }
-    #skipButton:hover {
-      color: #1db954;
-    }
-    #selection h2 {
-      font-size: 2.5rem;
-      margin-bottom: 30px;
-      text-align: center;
-      width: 100%;
-      max-width: 500px;
-    }
-    .selection-container {
-      background: #222;
-      border-radius: 12px;
-      padding: 30px;
-      max-width: 500px;
-      width: 100%;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.7);
-    }
-    label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 1.2rem;
-      margin-top: 20px;
-    }
-    .checkbox-group {
-      width: 100%;
-      background: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 0;
-      margin-top: 10px;
-      margin-bottom: 10px;
-    }
-    .checkbox-group label {
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      cursor: pointer;
-      user-select: none;
-    }
-    .checkbox-group input[type="checkbox"] {
-      margin-right: 6px;
-      cursor: pointer;
-    }
-    .buttons {
-      margin-top: 30px;
-      display: flex;
-      justify-content: flex-end;
-    }
-    .buttons button {
-      background: #1db954;
-      border: none;
-      padding: 12px 28px;
-      font-size: 1.2rem;
-      color: #fff;
-      border-radius: 30px;
-      cursor: pointer;
-      box-shadow: 0 6px 12px rgba(29, 185, 84, 0.5);
-      transition: background 0.3s ease;
-    }
-    .buttons button:hover {
-      background: #17a74a;
-    }
-    /* Final Page */
     #final {
       display: flex;
       flex-direction: column;
@@ -189,7 +23,6 @@
       padding: 20px;
       background: linear-gradient(135deg, #1a1a1a, #111111);
     }
-    /* Bottom nav */
     #bottomNav {
       height: 60px;
       background: #222;
@@ -251,84 +84,11 @@
       color: #eee;
       margin-bottom: 20px;
     }
-    #library ul, #profile div {
-      max-width: 600px;
-      margin: auto;
-      margin-top: 20px;
-    }
-    #library li {
-      padding: 10px;
-      background: #333;
-      border-radius: 6px;
-      margin-bottom: 6px;
-      cursor: pointer;
-    }
   </style>
 </head>
 <body>
-
-  <!-- Background singer photos always visible on home -->
-  <div class="background-singers" aria-hidden="true" id="backgroundSingers">
-    <img src="https://i.pravatar.cc/60?img=1" alt="" />
-    <img src="https://i.pravatar.cc/60?img=2" alt="" />
-    <img src="https://i.pravatar.cc/60?img=3" alt="" />
-    <img src="https://i.pravatar.cc/60?img=4" alt="" />
-    <img src="https://i.pravatar.cc/60?img=5" alt="" />
-    <img src="https://i.pravatar.cc/60?img=6" alt="" />
-    <img src="https://i.pravatar.cc/60?img=7" alt="" />
-    <img src="https://i.pravatar.cc/60?img=8" alt="" />
-    <img src="https://i.pravatar.cc/60?img=9" alt="" />
-    <img src="https://i.pravatar.cc/60?img=10" alt="" />
-  </div>
-
-  <!-- Home Page -->
-  <section id="home" class="active" aria-label="Home page">
-    <h1>Tune4me</h1>
-    <button id="listenButton" aria-label="Listen Music">Listen Music</button>
-    <div class="info-buttons" role="navigation" aria-label="Information links">
-      <button onclick="alert('Info about Tune4me')">Info</button>
-      <button onclick="alert('Guide to use Tune4me')">Guide</button>
-      <button onclick="alert('Privacy Policy and Terms')">Policy</button>
-    </div>
-  </section>
-
-  <!-- Selection Page (now multi-language!) -->
-  <section id="selection" aria-label="Select music preferences">
-    <button id="skipButton" aria-label="Skip Preference Selection">Skip</button>
-    <h2>Select Your Music Preferences</h2>
-    <div class="selection-container" role="form" aria-labelledby="selectionHeading">
-
-      <label>Music Languages (Select Multiple)</label>
-      <div class="checkbox-group" role="group" aria-label="Choose music languages">
-        <label><input type="checkbox" name="musicLanguages" value="English" /> English</label>
-        <label><input type="checkbox" name="musicLanguages" value="Hindi" /> Hindi</label>
-        <label><input type="checkbox" name="musicLanguages" value="Spanish" /> Spanish</label>
-        <label><input type="checkbox" name="musicLanguages" value="Others" /> Others</label>
-      </div>
-
-      <label>Preferred Singers</label>
-      <div class="checkbox-group" role="group" aria-label="Choose preferred singers">
-        <label><input type="checkbox" name="singers" value="Arijit Singh" /> Arijit Singh</label>
-        <label><input type="checkbox" name="singers" value="Neha Kakkar" /> Neha Kakkar</label>
-        <label><input type="checkbox" name="singers" value="Shreya Ghoshal" /> Shreya Ghoshal</label>
-        <label><input type="checkbox" name="singers" value="A. R. Rahman" /> A. R. Rahman</label>
-        <label><input type="checkbox" name="singers" value="Ed Sheeran" /> Ed Sheeran</label>
-        <label><input type="checkbox" name="singers" value="Taylor Swift" /> Taylor Swift</label>
-        <label><input type="checkbox" name="singers" value="Adele" /> Adele</label>
-        <label><input type="checkbox" name="singers" value="Justin Bieber" /> Justin Bieber</label>
-      </div>
-
-      <div class="buttons">
-        <button id="confirmButton">Confirm</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Final Page (Music & Navigation) -->
   <section id="final" aria-label="Music player and playlist page">
-    <main id="finalMain" tabindex="0">
-      <!-- Content will be rendered here by JavaScript -->
-    </main>
+    <main id="finalMain" tabindex="0"></main>
     <nav id="bottomNav" aria-label="Main navigation">
       <button id="navHome" class="active" aria-controls="finalMain" aria-selected="true" role="tab">Home</button>
       <button id="navPlaylists" aria-controls="finalMain" aria-selected="false" role="tab">Playlists</button>
@@ -339,11 +99,6 @@
   </section>
 
   <script>
-    const homeSection = document.getElementById('home');
-    const selectionSection = document.getElementById('selection');
-    const finalSection = document.getElementById('final');
-    const backgroundSingers = document.getElementById('backgroundSingers');
-
     // Navigation for final page tabs
     const navButtons = {
       home: document.getElementById('navHome'),
@@ -354,6 +109,7 @@
     };
     const finalMain = document.getElementById('finalMain');
 
+    // These could be replaced with user's actual preferences
     let userPreferences = {
       musicLanguages: [],
       singers: []
@@ -363,7 +119,6 @@
       playlists: []
     };
 
-    // Dummy song and playlist data
     const songsData = [
       { id: 1, title: "Shape of You", artist: "Ed Sheeran", language: "English" },
       { id: 2, title: "Tum Hi Ho", artist: "Arijit Singh", language: "Hindi" },
@@ -379,16 +134,6 @@
       { id: 2, name: "English Pop", songs: [1, 3, 5, 6] },
       { id: 3, name: "Romantic Mix", songs: [2, 3, 6, 7] }
     ];
-
-    function showSection(section) {
-      [homeSection, selectionSection, finalSection].forEach(s => s.classList.remove('active'));
-      section.classList.add('active');
-      if(section === homeSection) {
-        backgroundSingers.style.display = 'flex';
-      } else {
-        backgroundSingers.style.display = 'none';
-      }
-    }
 
     function setActiveNav(selectedKey) {
       Object.keys(navButtons).forEach(key => {
@@ -422,20 +167,13 @@
       const ul = document.createElement('ul');
       ul.className = 'song-list';
       songs.forEach(song => {
-        if(matchesPreferences(song)) {
-          const li = document.createElement('li');
-          li.textContent = `${song.title} - ${song.artist}`;
-          li.tabIndex = 0;
-          li.onclick = () => addToLibrary('songs', song);
-          ul.appendChild(li);
-        }
+        const li = document.createElement('li');
+        li.textContent = `${song.title} - ${song.artist}`;
+        li.tabIndex = 0;
+        li.onclick = () => addToLibrary('songs', song);
+        ul.appendChild(li);
       });
       finalMain.appendChild(ul);
-      if(ul.children.length === 0) {
-        const p = document.createElement('p');
-        p.textContent = "No songs match your preferences.";
-        finalMain.appendChild(p);
-      }
     }
 
     function renderPlaylistsList(playlists) {
@@ -567,8 +305,8 @@
       container.appendChild(heading);
 
       const prefs = document.createElement('p');
-      prefs.innerHTML = `<strong>Music Languages:</strong> ${userPreferences.musicLanguages.length > 0 ? userPreferences.musicLanguages.join(', ') : 'Not set'}<br>
-                          <strong>Preferred Singers:</strong> ${userPreferences.singers.length > 0 ? userPreferences.singers.join(', ') : 'Not set'}`;
+      prefs.innerHTML = `<strong>Music Languages:</strong> English, Hindi<br>
+                          <strong>Preferred Singers:</strong> Ed Sheeran, Arijit Singh (Demo Profile)`;
       container.appendChild(prefs);
 
       finalMain.appendChild(container);
@@ -592,23 +330,15 @@
       }
     }
 
-    // Matches song by language(s) and singers preferences
-    function matchesPreferences(song) {
-      let langOk = (userPreferences.musicLanguages.length === 0) ||
-        (userPreferences.musicLanguages.includes(song.language));
-      let singerOk = (userPreferences.singers.length === 0) ||
-        (userPreferences.singers.includes(song.artist));
-      return langOk && singerOk;
-    }
-
-    document.getElementById('listenButton').addEventListener('click', () => {
-      showSection(selectionSection);
+    // Nav button listeners
+    Object.entries(navButtons).forEach(([key, btn]) => {
+      btn.addEventListener('click', () => {
+        setActiveNav(key);
+      });
     });
 
-    document.getElementById('skipButton').addEventListener('click', () => {
-      userPreferences = { musicLanguages: [], singers: [] };
-      showSection(finalSection);
-      setActiveNav('home');
-    });
-
-    document.getElementById('confirmButt
+    // Initial load
+    setActiveNav('home');
+  </script>
+</body>
+</html>
