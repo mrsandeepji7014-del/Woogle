@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Music Player</title>
+  <style>
+    /* Basic reset and style */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1db954, #191414);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      padding: 15px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      border-bottom: 1px solid #1ed760;
+      background: rgba(30, 215, 96, 0.9);
+      color: #191414;
+    }
+    main {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+    }
+    input[type="search"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li.song {
+      background: rgba(25, 20, 20, 0.7);
+      margin-bottom: 10px;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s ease;
+    }
+    li.song:hover {
+      background: rgba(30, 215, 96, 0.8);
+      cursor: pointer;
+    }
+    .song-info {
+      flex: 1;
+    }
+    .song-title {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+    .song-artist {
+      font-size: 0.9rem;
+      color: #a0a0a0;
+    }
+    button.play-button {
+      background: #1db954;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 20px;
+      color: white;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button.play-button:hover {
+      background: #169d3a;
+    }
+    footer {
+      padding: 12px;
+      background: rgba(25, 20, 20, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    audio {
+      width: 100%;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>Simple Music Player</header>
+
+<main>
+  <input type="search" id="search" placeholder="Search songs or artists..." />
+  <ul id="playlist">
+    <!-- Song list will be inserted here -->
+  </ul>
+</main>
+
+<footer>
+  <audio id="audio-player" controls>
+    Your browser does not support the audio element.
+  </audio>
+</footer>
+
+<script>
+  // Array of demo songs with title, artist, and URL to demo audio files
+  const songs = [
+    {
+      title: "Sunny Morning",
+      artist: "Bensound",
+      url: "https://www.bensound.com/bensound-music/bensound-sunny.mp3",
+    },
+    {
+      title: "Energy",
+      artist: "Bensound",
+      url: "https://www.bensound.com/bensound-music/bensound-energy.mp3",
+    },
+    {
+      title: "Happy Rock",
+      artist: "Bensound",
+      url: "https://www.bensound.com/bensound-music/bensound-happyrock.mp3",
+    },
+    {
+      title: "Jazz Frenchy",
+      artist: "Bensound",
+      url: "https://www.bensound.com/bensound-music/bensound-jazzyfrenchy.mp3",
+    },
+    {
+      title: "Tenderness",
+      artist: "Bensound",
+      url: "https://www.bensound.com/bensound-music/bensound-tenderness.mp3",
+    }
+  ];
+
+  const playlistEl = document.getElementById("playlist");
+  const audioPlayer = document.getElementById("audio-player");
+  const searchInput = document.getElementById("search");
+
+  // Function to render song list from a given array
+  function renderPlaylist(list) {
+    playlistEl.innerHTML = "";
+    if (list.length === 0) {
+      playlistEl.innerHTML = "<li>No songs found</li>";
+      return;
+    }
+    list.forEach((song, index) => {
+      const li = document.createElement("li");
+      li.className = "song";
+
+      li.innerHTML = `
+        <div class="song-info">
+          <div class="song-title">${song.title}</div>
+          <div class="song-artist">${song.artist}</div>
+        </div>
+        <button class="play-button" data-index="${index}">Play</button>
+      `;
+
+      playlistEl.appendChild(li);
+    });
+  }
+
+  // Handle play button clicks
+  playlistEl.addEventListener("click", (e) => {
+    if (e.target.classList.contains("play-button")) {
+      const index = e.target.getAttribute("data-index");
+      playSong(index);
+    }
+  });
+
+  // Play the selected song
+  function playSong(index) {
+    const song = songs[index];
+    if (!song) return;
+    audioPlayer.src = song.url;
+    audioPlayer.play();
+    highlightPlaying(index);
+  }
+
+  // Highlight currently playing song in the UI
+  function highlightPlaying(index) {
+    Array.from(playlistEl.children).forEach((li, idx) => {
+      if (idx == index) {
+        li.style.background = "rgba(30, 215, 96, 0.9)";
+      } else {
+        li.style.background = "rgba(25, 20, 20, 0.7)";
+      }
+    });
+  }
+
+  // Search songs based on input
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.toLowerCase();
+    const filtered = songs.filter((song) => {
+      return (
+        song.title.toLowerCase().includes(query) ||
+        song.artist.toLowerCase().includes(query)
+      );
+    });
+    renderPlaylist(filtered);
+    highlightPlaying(-1); // remove highlight when searching
+  });
+
+  // Initial render
+  renderPlaylist(songs);
+</script>
+
+</body>
+</html>
